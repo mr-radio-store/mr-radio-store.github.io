@@ -134,11 +134,11 @@
         </div>
     </div>
 
-    <header class="max-w-7xl mx-auto px-6 pt-12 pb-16 border-b border-slate-800/60 relative">
+    <header class="max-w-7xl mx-auto px-6 pt-12 relative">
         <div id="user-status" class="absolute top-4 right-6 text-sm font-semibold text-teal-400 bg-slate-900/80 px-4 py-1.5 rounded-full border border-teal-500/35 hidden"></div>
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
             
-            <div class="flex items-center gap-5">
+            <div class="flex items-center gap-5 relative lg:-top-[25px]">
                 <img src="./image/radio_logo.jpg" alt="Mr. Radio Logo" class="w-20 h-20 rounded-full object-cover border border-slate-700 shrink-0">
                 <div>
                     <h1 class="text-4xl font-bold tracking-tight text-white">Mr. Radio Store</h1>
@@ -146,7 +146,7 @@
                 </div>
             </div>
 
-            <nav class="bg-slate-900/40 p-5 rounded-xl border border-slate-800/60 backdrop-blur-sm w-full lg:w-auto min-w-[280px]">
+            <nav class="relative lg:top-[10px] bg-slate-900/40 p-5 rounded-xl border border-slate-800/60 backdrop-blur-sm w-full lg:w-auto min-w-[280px]">
                 <span class="text-base uppercase tracking-widest text-slate-200 font-black block mb-3">
                     Main Connections
                 </span>
@@ -186,10 +186,12 @@
                 </div>
             </nav>
         </div>
-        <p class="text-slate-400 mt-8 max-w-3xl leading-relaxed text-base">
+        <p class="text-slate-400 mt-8 lg:-mt-[63px] max-w-3xl lg:max-w-[calc(100%-330px)] xl:max-w-3xl leading-relaxed text-base">
             Designing DIY minibot & computing-study systems including embedded firmwares, autonomous video monitoring, control systems, simulations, object-occlusion 
             estimation, empirical replica, complex systems, blockchain-enabled prototypes, etc.
         </p>
+        <!-- divider: same width as the content below (aligned with the cards) -->
+        <div class="mt-[10px] border-b border-slate-800/60"></div>
     </header>
 
     <section class="max-w-7xl mx-auto px-6 mt-8">
@@ -217,8 +219,12 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6 pt-10 pb-16">
-        <h2 class="section-title mb-8">Technical Ecosystem:</h2>
+    <section class="max-w-7xl mx-auto px-6 pt-[20px] pb-[230px]">
+        <h2 class="section-title">System Demo:</h2>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6">
+        <h2 class="section-title mb-[10px]">Technical Ecosystem:</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="glass p-5 rounded-xl">
                 <h3 class="text-teal-400 font-bold mb-2">Minibot Prototypes</h3>
@@ -239,7 +245,7 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6 py-16">
+    <section class="max-w-7xl mx-auto px-6 pt-[48px] pb-16">
         <h2 class="section-title">Minibot &amp; Computing Showcases:</h2>
         <p class="text-slate-400 mt-2 mb-8">
             Simulations, Multi-Agent Reasoning, Smart Machines, Engineering-customized Bots, Motor & Control Manipulation, Complex Systems, DIY Mechanics, & More.
@@ -433,8 +439,5 @@
     }
 
     </script>
-</body>
-</html>
-</script>
 </body>
 </html>
