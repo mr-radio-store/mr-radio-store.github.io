@@ -230,7 +230,7 @@
             data-analytic support, and beyond. We also welcome practical & theoretical learners, institutes, corporations, etc.
         </p>
         <!-- divider: same width as the content below (aligned with the cards) -->
-        <div class="mt-[10px] border-b border-slate-800/60"></div>
+        <div id="hdr-line" class="mt-[40px] border-b border-slate-800/60"></div>
     </header>
 
     <section class="max-w-7xl mx-auto px-6 mt-8">
@@ -439,7 +439,7 @@
     </section>
 
     <footer class="border-t border-slate-800 mt-4">
-        <div class="max-w-7xl mx-auto px-6 pt-[10px] pb-[30px] text-center text-white text-sm" data-i18n="footer">
+        <div class="max-w-7xl mx-auto px-6 pt-[10px] pb-[30px] text-center text-white text-sm">
             &copy; 2027 Mr. Radio Store | Minibot & Computing • Inspire to Build
         </div>
     </footer>
@@ -767,7 +767,26 @@
         const st = document.getElementById('user-status');
         if (st && !st.classList.contains('hidden')) st.textContent = t('jsSession');
         try { localStorage.setItem('mrs_lang', lang); } catch (e) {}
+        if (window.alignHeaderLine) alignHeaderLine();
     }
+    // Keep the header line the same distance below the Main Connections box in every language
+    const LINE_GAP = 18;   // px between the bottom of the Main Connections box and the line
+    function alignHeaderLine() {
+        const line = document.getElementById('hdr-line');
+        const nav = document.querySelector('header nav');
+        const intro = document.querySelector('[data-i18n="intro"]');
+        if (!line || !nav || !intro) return;
+        if (window.innerWidth < 1024) { line.style.marginTop = ''; return; }   // phones/tablets: normal layout
+        line.style.marginTop = '0px';
+        const lineTop = line.getBoundingClientRect().top;
+        const target = Math.max(nav.getBoundingClientRect().bottom + LINE_GAP,
+                                intro.getBoundingClientRect().bottom + 16);    // never cut into the text
+        line.style.marginTop = Math.max(0, Math.round(target - lineTop)) + 'px';
+    }
+    window.addEventListener('resize', alignHeaderLine);
+    window.addEventListener('load', alignHeaderLine);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignHeaderLine);
+
     (function () {
         let lang = 'km';                                   // Khmer is the default
         try { lang = localStorage.getItem('mrs_lang') || lang; } catch (e) {}
