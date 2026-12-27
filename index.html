@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr. Radio Store | Minibot & Computing</title>
+    <title data-i18n="title">Mr. Radio Store | Minibot & Computing</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             background: #0f172a;
@@ -92,6 +95,16 @@
             70% { box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }
             100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
         }
+        /* Languages: Khmer font, and no capitals/letter-spacing tricks for Khmer and Chinese */
+        /* Same Latin font in every language (title never changes); Khmer letters fall back to Noto Sans Khmer */
+        body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Khmer", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+        html[lang="km"] .uppercase, html[lang="zh"] .uppercase { text-transform: none; letter-spacing: 0.02em; }
+        html[lang="km"] .leading-snug { line-height: 1.6; }
+        html[lang="km"] .text-justify, html[lang="zh"] .text-justify { text-align: left; }
+
+        .lang-btn { padding: 2px 10px; border-radius: 9999px; font-size: 13px; color: #cbd5e1; border: 1px solid transparent; transition: all .2s; }
+        .lang-btn:hover { color: #2dd4bf; }
+        .lang-btn.active { color: #0f172a; background: #2dd4bf; font-weight: 700; }
     </style>
 </head>
 <body class="antialiased" id="main-body">
@@ -105,29 +118,29 @@
             </button>
 
             <div class="text-center mb-6">
-                <h2 class="text-2xl font-bold text-white tracking-tight">System Terminal Access</h2>
-                <p class="text-slate-400 text-sm mt-1">Provide credentials to access core system demo</p>
+                <h2 class="text-2xl font-bold text-white tracking-tight" data-i18n="loginTitle">System Terminal Access</h2>
+                <p class="text-slate-400 text-sm mt-1" data-i18n="loginDesc">Provide credentials to access core system demo</p>
             </div>
 
             <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Username</label>
+                    <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5" data-i18n="username">Username</label>
                     <input type="text" id="username" required autocomplete="off"
                            class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all text-sm">
                 </div>
 
                 <div>
-                    <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Password</label>
+                    <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5" data-i18n="password">Password</label>
                     <input type="password" id="password" required
                            class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all text-sm">
                 </div>
 
-                <div id="error-message" class="text-sm text-rose-400 font-medium hidden text-center pt-1">
+                <div id="error-message" class="text-sm text-rose-400 font-medium hidden text-center pt-1" data-i18n="loginErr">
                     ❌ Invalid credentials. Please try again!
                 </div>
 
                 <button type="submit"
-                        class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-2.5 rounded-lg transition-colors mt-2 text-sm tracking-wide shadow-lg shadow-teal-500/20">
+                        class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-2.5 rounded-lg transition-colors mt-2 text-sm tracking-wide shadow-lg shadow-teal-500/20" data-i18n="loginBtn">
                     Access Terminal
                 </button>
             </form>
@@ -143,16 +156,16 @@
                 </svg>
             </button>
             <div class="mx-auto w-14 h-14 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-2xl">⚠️</div>
-            <h2 id="perm-title" class="text-xl font-bold text-amber-400 mt-4">Verification Required</h2>
-            <p class="text-slate-300 text-sm mt-2 leading-relaxed">This system requires administrator's permission.</p>
-            <p class="text-slate-400 text-xs mt-1">Admin Email: <a href="mailto:mr.radio.pi314@gmail.com" class="text-teal-400 hover:text-teal-300">mr.radio.pi314@gmail.com</a></p>
+            <h2 id="perm-title" class="text-xl font-bold text-amber-400 mt-4" data-i18n="permTitle">Verification Required</h2>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed" data-i18n="permMsg">This system requires administrator's permission.</p>
+            <p class="text-slate-400 text-xs mt-1"><span data-i18n="permEmail">Admin Email:</span> <a href="mailto:mr.radio.pi314@gmail.com" class="text-teal-400 hover:text-teal-300">mr.radio.pi314@gmail.com</a></p>
             <div class="flex gap-3 mt-6">
                 <button onclick="closePermModal()"
-                        class="flex-1 border border-slate-700 hover:border-slate-500 text-slate-300 font-semibold py-2.5 rounded-lg transition-colors text-sm">
+                        class="flex-1 border border-slate-700 hover:border-slate-500 text-slate-300 font-semibold py-2.5 rounded-lg transition-colors text-sm" data-i18n="cancel">
                     Cancel
                 </button>
                 <a id="perm-mail" href="mailto:mr.radio.pi314@gmail.com"
-                   class="flex-1 block bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-2.5 rounded-lg transition-colors text-sm shadow-lg shadow-teal-500/20">
+                   class="flex-1 block bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-2.5 rounded-lg transition-colors text-sm shadow-lg shadow-teal-500/20" data-i18n="contactAdmin">
                     ✉️ Contact Admin
                 </a>
             </div>
@@ -172,7 +185,7 @@
             </div>
 
             <nav class="relative lg:top-[38px] bg-slate-900/40 p-5 rounded-xl border border-slate-800/60 backdrop-blur-sm w-full lg:w-auto min-w-[280px]">
-                <span class="text-base uppercase tracking-widest text-slate-200 font-black block mb-3">
+                <span class="text-base uppercase tracking-widest text-slate-200 font-black block mb-3" data-i18n="mainConn">
                     Main Connections
                 </span>
 
@@ -199,12 +212,19 @@
 
                     <button onclick="toggleLoginModal()"
                             class="text-sm text-teal-400 hover:text-teal-300 font-semibold transition-colors flex items-center gap-2.5 group pt-2 border-t border-slate-800/80 text-left">
-                        <span>🔒 Admin Login</span>
+                        <span data-i18n="adminLogin">🔒 Admin Login</span>
                     </button>
+
+                    <div class="flex items-center gap-1.5 pt-2 border-t border-slate-800/80" role="group" aria-label="Language">
+                        <span class="text-sm mr-1">🌐</span>
+                        <button type="button" class="lang-btn" data-lang="km" onclick="setLang('km')">ខ្មែរ</button>
+                        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+                        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+                    </div>
                 </div>
             </nav>
         </div>
-        <p class="text-[#94A3B8] mt-8 lg:-mt-[63px] max-w-3xl lg:max-w-[calc(100%-330px)] xl:max-w-[900px] leading-relaxed text-base text-justify">
+        <p class="text-[#94A3B8] mt-8 lg:-mt-[63px] max-w-3xl lg:max-w-[calc(100%-330px)] xl:max-w-[900px] leading-relaxed text-base text-justify" data-i18n="intro">
             Mr. Radio Store's core service is to design and develop minibot & computing systems including embedded firmwares, camera-autonomous monitor,
             control systems, simulations, object-occlusion prediction, empirical replica, agent-enabled bots, complex systems, blockchain-based prototypes,
             data-analytic support, and beyond. We also welcome practical & theoretical learners, institutes, corporations, etc.
@@ -216,77 +236,77 @@
     <section class="max-w-7xl mx-auto px-6 mt-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
             <div class="glass rounded-xl p-5">
-                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Repositories & Market-Engineering DIY</div>
+                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider" data-i18n="s1">Repositories & Market-Engineering DIY</div>
                 <div class="text-3xl font-bold mt-1">600+</div>
             </div>
             <div class="glass rounded-xl p-5">
-                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Multidisciplinary & Active Domains</div>
+                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider" data-i18n="s2">Multidisciplinary & Active Domains</div>
                 <div class="text-3xl font-bold mt-1">100+</div>
             </div>
             <div class="glass rounded-xl p-5">
-                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Self-Built Computing & System-customized Bots</div>
+                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider" data-i18n="s3">Self-Built Computing & System-customized Bots</div>
                 <div class="text-3xl font-bold text-slate-200 mt-1">10K+</div>
             </div>
             <div class="glass rounded-xl p-5">
-                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Core Strength</div>
-                <div class="mt-2 text-sm font-medium text-slate-300 leading-snug">Interdisciplinary & Deep Expertise in Computing</div>
+                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider" data-i18n="s4">Core Strength</div>
+                <div class="mt-2 text-sm font-medium text-slate-300 leading-snug" data-i18n="s4v">Interdisciplinary & Deep Expertise in Computing</div>
             </div>
             <div class="glass rounded-xl p-5">
-                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Focus</div>
-                <div class="mt-2 text-sm font-medium text-slate-300 leading-snug">Minibot & Computing</div>
+                <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider" data-i18n="s5">Focus</div>
+                <div class="mt-2 text-sm font-medium text-slate-300 leading-snug" data-i18n="s5v">Minibot & Computing</div>
             </div>
         </div>
     </section>
 
     <section class="max-w-7xl mx-auto px-6 pt-[20px] pb-[40px]">
-        <h2 class="section-title">System Demo:</h2>
+        <h2 class="section-title" data-i18n="demoTitle">System Demo:</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-[20px]">
             <!-- Demo card: opens the live system in a new tab -->
             <a href="https://nails-mentioned-reflected-admission.trycloudflare.com" target="_blank" rel="noopener"
                class="demo-card glass group block p-5 rounded-xl min-h-[150px] border border-slate-800/60 hover:border-teal-400 hover:-translate-y-1 transition-all duration-300">
-                <h3 class="text-[#E77500] font-bold text-lg">Multi-object Occlusion Tracker</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mt-1">Press to start occlusion tracking.</p>
+                <h3 class="text-[#E77500] font-bold text-lg" data-i18n="d1t">Multi-object Occlusion Tracker</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mt-1" data-i18n="d1d">Press to start occlusion tracking.</p>
             </a>
             <!-- Demo card: palm reader (opens in a new tab) -->
             <a href="https://republic-perspectives-chart-pics.trycloudflare.com" target="_blank" rel="noopener"
                class="demo-card glass group block p-5 rounded-xl min-h-[150px] border border-slate-800/60 hover:border-teal-400 hover:-translate-y-1 transition-all duration-300">
-                <h3 class="text-[#E77500] font-bold text-lg">Read Your Fortune</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mt-1">Press to start your daily and future zodiac luck.</p>
+                <h3 class="text-[#E77500] font-bold text-lg" data-i18n="d2t">Read Your Fortune</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mt-1" data-i18n="d2d">Press to start your daily and future zodiac luck.</p>
             </a>
             <!-- Demo card: admission analyzer (opens in a new tab) -->
             <a href="https://anticipated-divine-physics-merchandise.trycloudflare.com" target="_blank" rel="noopener"
                class="demo-card glass group block p-5 rounded-xl min-h-[150px] border border-slate-800/60 hover:border-teal-400 hover:-translate-y-1 transition-all duration-300">
-                <h3 class="text-[#E77500] font-bold text-lg">Analyze Your University Admission</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mt-1">Press to check your university admission chance.</p>
+                <h3 class="text-[#E77500] font-bold text-lg" data-i18n="d3t">Analyze Your University Admission</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mt-1" data-i18n="d3d">Press to check your university admission chance.</p>
             </a>
         </div>
     </section>
 
     <section class="max-w-7xl mx-auto px-6">
-        <h2 class="section-title mb-[10px]">Technical Ecosystem:</h2>
+        <h2 class="section-title mb-[10px]" data-i18n="ecoTitle">Technical Ecosystem:</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="glass p-5 rounded-xl">
-                <h3 class="text-[#E77500] font-bold text-lg mb-2">Minibot Prototypes</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">PID Manipulation, Signal Control, Data-driven Mechanics, ROS2, Engineering-Tailored Phones, Self-Learning Bots, Drones, Energy Paradigm, Spatial-Temporal Prototypes, Concept-based Modeling, etc.</p>
+                <h3 class="text-[#E77500] font-bold text-lg mb-2" data-i18n="e1t">Minibot Prototypes</h3>
+                <p class="text-slate-400 text-sm leading-relaxed" data-i18n="e1d">PID Manipulation, Signal Control, Data-driven Mechanics, ROS2, Engineering-Tailored Phones, Self-Learning Bots, Drones, Energy Paradigm, Spatial-Temporal Prototypes, Concept-based Modeling, etc.</p>
             </div>
             <div class="glass p-5 rounded-xl">
-                <h3 class="text-[#E77500] font-bold text-lg mb-2">Programming</h3>
+                <h3 class="text-[#E77500] font-bold text-lg mb-2" data-i18n="e2t">Programming</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">C++ · Python · Java · C · SPARQL · MATLAB · SQL · Javascript · Rust · HTML</p>
             </div>
             <div class="glass p-5 rounded-xl">
-                <h3 class="text-[#E77500] font-bold text-lg mb-2">Hardware Engineering</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">High-Torque Servo Control, Sensor Fusion, MPU6050-Balancing Regulator, Motor Optimization, Energy-Harvesting Magnet, etc.</p>
+                <h3 class="text-[#E77500] font-bold text-lg mb-2" data-i18n="e3t">Hardware Engineering</h3>
+                <p class="text-slate-400 text-sm leading-relaxed" data-i18n="e3d">High-Torque Servo Control, Sensor Fusion, MPU6050-Balancing Regulator, Motor Optimization, Energy-Harvesting Magnet, etc.</p>
             </div>
             <div class="glass p-5 rounded-xl">
-                <h3 class="text-[#E77500] font-bold text-lg mb-2">Computing</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">Complex System, Data-Driven Pipelines, Multi-Agent, Object-Occlusion Prediction, Real-time Localization, Simulations, Kalman Filter, SPARQL-built PoC, etc.</p>
+                <h3 class="text-[#E77500] font-bold text-lg mb-2" data-i18n="e4t">Computing</h3>
+                <p class="text-slate-400 text-sm leading-relaxed" data-i18n="e4d">Complex System, Data-Driven Pipelines, Multi-Agent, Object-Occlusion Prediction, Real-time Localization, Simulations, Kalman Filter, SPARQL-built PoC, etc.</p>
             </div>
         </div>
     </section>
 
     <section class="max-w-7xl mx-auto px-6 pt-[48px] pb-16">
-        <h2 class="section-title">Minibot &amp; Computing Showcases:</h2>
-        <p class="text-slate-400 mt-2 mb-8">
+        <h2 class="section-title" data-i18n="showTitle">Minibot &amp; Computing Showcases:</h2>
+        <p class="text-slate-400 mt-2 mb-8" data-i18n="showDesc">
             Simulations, Multi-Agent Reasoning, Smart Machines, Engineering-customized Bots, Motor & Control Manipulation, Complex Systems, DIY Mechanics, & More.
         </p>
 
@@ -296,7 +316,7 @@
                     <source src="./video/blockchain.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">Blockchain-based Security Access Simulation</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v1">Blockchain-based Security Access Simulation</h3>
                 </div>
             </div>
 
@@ -305,7 +325,7 @@
                     <source src="./video/chaos.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">Three-Body System with Chaos</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v2">Three-Body System with Chaos</h3>
                 </div>
             </div>
 
@@ -314,7 +334,7 @@
                     <source src="./video/chatbot.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">Multi-Agent Chatbot on Math Thinking</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v3">Multi-Agent Chatbot on Math Thinking</h3>
                 </div>
             </div>
 
@@ -323,7 +343,7 @@
                     <source src="./video/drl_visualization.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">Object Tracking with Deep Reinforcement Learning</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v4">Object Tracking with Deep Reinforcement Learning</h3>
                 </div>
             </div>
 
@@ -332,7 +352,7 @@
                     <source src="./video/lorenz_attractor.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">Lorenz Attractor Observation</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v5">Lorenz Attractor Observation</h3>
                 </div>
             </div>
 
@@ -341,7 +361,7 @@
                     <source src="./video/smart-car.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">DIY Self-Learning Car</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v6">DIY Self-Learning Car</h3>
                 </div>
             </div>
 
@@ -350,7 +370,7 @@
                     <source src="./video/random-forest.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">Random Forest on Rubik's Cube Color</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v7">Random Forest on Rubik's Cube Color</h3>
                 </div>
             </div>
 
@@ -359,7 +379,7 @@
                     <source src="./video/speed_traffic_light.mp4" type="video/mp4">
                 </video>
                 <div class="p-5">
-                    <h3 class="font-semibold text-lg text-slate-100">Motor Speed Estimation with Light Color</h3>
+                    <h3 class="font-semibold text-lg text-slate-100" data-i18n="v8">Motor Speed Estimation with Light Color</h3>
                 </div>
             </div>
         </div>
@@ -382,7 +402,7 @@
             <!-- Live location badge -->
             <div class="map-overlay-badge">
                 <div class="map-ping"></div>
-                <span class="text-xs font-semibold text-teal-300 tracking-wide">Phnom Penh, Cambodia</span>
+                <span class="text-xs font-semibold text-teal-300 tracking-wide" data-i18n="mapBadge">Phnom Penh, Cambodia</span>
             </div>
         </div>
 
@@ -391,15 +411,15 @@
 
             <!-- Title block -->
             <div>
-                <h2 class="section-title">📍 Find Us</h2>
-                <p class="text-slate-400 mt-2 text-base">
+                <h2 class="section-title" data-i18n="findUs">📍 Find Us</h2>
+                <p class="text-slate-400 mt-2 text-base" data-i18n="findUsDesc">
                     Please follow the link to reach Mr. Radio Store:
                 </p>
             </div>
 
             <!-- Contact card -->
             <div class="glass rounded-xl p-8">
-                <div class="text-base uppercase tracking-widest text-slate-200 font-black mb-3">Contact</div>
+                <div class="text-base uppercase tracking-widest text-slate-200 font-black mb-3" data-i18n="contact">Contact</div>
                 <div class="flex flex-col gap-2">
                     <a href="tel:+85566391193" class="text-teal-400 hover:text-teal-300 text-sm transition-colors flex items-center gap-2">
                         📞 +855-966-541-3718 (Telegram & WhatsApp)
@@ -407,9 +427,9 @@
                     <a href="mailto:mr.radio.pi314@gmail.com" class="text-teal-400 hover:text-teal-300 text-sm transition-colors flex items-center gap-2">
                         ✉️ mr.radio.pi314@gmail.com
                     </a>
-                    <div class="text-teal-400 text-sm flex items-center gap-2">🏠 Phnom Penh, Cambodia</div>
-                    <div class="text-teal-400 text-sm flex items-center gap-2">🕒 Opening Hours (Mon.–Sun. | 09:00–19:00)</div>
-                    <div class="text-gray-400 text-sm italic leading-tight -mt-1">Store Closure under Notice</div>
+                    <div class="text-teal-400 text-sm flex items-center gap-2" data-i18n="address">🏠 Phnom Penh, Cambodia</div>
+                    <div class="text-teal-400 text-sm flex items-center gap-2" data-i18n="hours">🕒 Opening Hours (Mon.–Sun. | 09:00–19:00)</div>
+                    <div class="text-gray-400 text-sm italic leading-tight -mt-1" data-i18n="closure">Store Closure under Notice</div>
                 </div>
             </div>
 
@@ -419,12 +439,343 @@
     </section>
 
     <footer class="border-t border-slate-800 mt-4">
-        <div class="max-w-7xl mx-auto px-6 pt-[10px] pb-[30px] text-center text-white text-sm">
+        <div class="max-w-7xl mx-auto px-6 pt-[10px] pb-[30px] text-center text-white text-sm" data-i18n="footer">
             &copy; 2027 Mr. Radio Store | Minibot & Computing • Inspire to Build
         </div>
     </footer>
 
     <script>
+    // ---------- Languages: Khmer (default), English, Chinese ----------
+    const I18N = {
+ "title": {
+  "en": "Mr. Radio Store | Minibot & Computing",
+  "km": "Mr. Radio Store | មីនីបូត និងកុំព្យូទ័រ",
+  "zh": "Mr. Radio Store | 迷你机器人与计算"
+ },
+ "tagline": {
+  "en": "Minibot Prototypes & Industrial Computing",
+  "km": "គំរូមីនីបូត និងកុំព្យូទ័រឧស្សាហកម្ម",
+  "zh": "迷你机器人原型与工业计算"
+ },
+ "mainConn": {
+  "en": "Main Connections",
+  "km": "ទំនាក់ទំនងសំខាន់ៗ",
+  "zh": "主要联系方式"
+ },
+ "adminLogin": {
+  "en": "🔒 Admin Login",
+  "km": "🔒 ចូលជាអ្នកគ្រប់គ្រង",
+  "zh": "🔒 管理员登录"
+ },
+ "intro": {
+  "en": "Mr. Radio Store's core service is to design and develop minibot & computing systems including embedded firmwares, camera-autonomous monitor, control systems, simulations, object-occlusion prediction, empirical replica, agent-enabled bots, complex systems, blockchain-based prototypes, data-analytic support, and beyond. We also welcome practical & theoretical learners, institutes, corporations, etc.",
+  "km": "សេវាកម្មស្នូលរបស់ Mr. Radio Store គឺរចនា និងអភិវឌ្ឍប្រព័ន្ធមីនីបូត និងប្រព័ន្ធកុំព្យូទ័រ រួមមាន កម្មវិធីបង្កប់ (firmware) ប្រព័ន្ធឃ្លាំមើលដោយកាមេរ៉ាស្វ័យប្រវត្តិ ប្រព័ន្ធបញ្ជា ការក្លែងធ្វើ (simulation) ការព្យាករវត្ថុដែលត្រូវបានបាំង គំរូចម្លងផ្អែកលើទិន្នន័យជាក់ស្តែង បូតដែលដំណើរការដោយភ្នាក់ងារ AI ប្រព័ន្ធស្មុគស្មាញ គំរូផ្អែកលើ blockchain ការគាំទ្រវិភាគទិន្នន័យ និងច្រើនទៀត។ យើងក៏ស្វាគមន៍អ្នកសិក្សាផ្នែកអនុវត្ត និងទ្រឹស្តី ស្ថាប័ន និងក្រុមហ៊ុននានាផងដែរ។",
+  "zh": "Mr. Radio Store 的核心服务是设计和开发迷你机器人与计算系统，包括嵌入式固件、摄像头自主监控、控制系统、仿真、物体遮挡预测、实证复现、智能体机器人、复杂系统、基于区块链的原型、数据分析支持等。我们也欢迎注重实践与理论的学习者、机构和企业。"
+ },
+ "s1": {
+  "en": "Repositories & Market-Engineering DIY",
+  "km": "ឃ្លាំងកូដ និងគម្រោងវិស្វកម្ម DIY",
+  "zh": "代码库与市场工程 DIY"
+ },
+ "s2": {
+  "en": "Multidisciplinary & Active Domains",
+  "km": "វិស័យពហុជំនាញ និងសកម្ម",
+  "zh": "跨学科活跃领域"
+ },
+ "s3": {
+  "en": "Self-Built Computing & System-customized Bots",
+  "km": "កុំព្យូទ័រផលិតខ្លួនឯង និងបូតតាមតម្រូវការ",
+  "zh": "自建计算与定制系统机器人"
+ },
+ "s4": {
+  "en": "Core Strength",
+  "km": "ចំណុចខ្លាំងស្នូល",
+  "zh": "核心优势"
+ },
+ "s4v": {
+  "en": "Interdisciplinary & Deep Expertise in Computing",
+  "km": "ជំនាញអន្តរវិស័យ និងស៊ីជម្រៅផ្នែកកុំព្យូទ័រ",
+  "zh": "跨学科及深厚的计算专业能力"
+ },
+ "s5": {
+  "en": "Focus",
+  "km": "ផ្តោតលើ",
+  "zh": "重点"
+ },
+ "s5v": {
+  "en": "Minibot & Computing",
+  "km": "មីនីបូត និងកុំព្យូទ័រ",
+  "zh": "迷你机器人与计算"
+ },
+ "demoTitle": {
+  "en": "System Demo:",
+  "km": "ការបង្ហាញប្រព័ន្ធ៖",
+  "zh": "系统演示："
+ },
+ "d1t": {
+  "en": "Multi-object Occlusion Tracker",
+  "km": "ប្រព័ន្ធតាមដានវត្ថុច្រើនដែលត្រូវបានបាំង",
+  "zh": "多目标遮挡跟踪器"
+ },
+ "d1d": {
+  "en": "Press to start occlusion tracking.",
+  "km": "ចុចដើម្បីចាប់ផ្តើមតាមដានវត្ថុដែលត្រូវបានបាំង។",
+  "zh": "点击开始遮挡跟踪。"
+ },
+ "d2t": {
+  "en": "Read Your Fortune",
+  "km": "មើលសំណាងរបស់អ្នក",
+  "zh": "解读您的运势"
+ },
+ "d2d": {
+  "en": "Press to start your daily and future zodiac luck.",
+  "km": "ចុចដើម្បីមើលសំណាងរាសីប្រចាំថ្ងៃ និងអនាគតរបស់អ្នក។",
+  "zh": "点击查看您的每日及未来星座运势。"
+ },
+ "d3t": {
+  "en": "Analyze Your University Admission",
+  "km": "វិភាគឱកាសចូលរៀនសាកលវិទ្យាល័យ",
+  "zh": "分析您的大学录取"
+ },
+ "d3d": {
+  "en": "Press to check your university admission chance.",
+  "km": "ចុចដើម្បីពិនិត្យឱកាសចូលរៀនសាកលវិទ្យាល័យរបស់អ្នក។",
+  "zh": "点击查看您的大学录取机会。"
+ },
+ "ecoTitle": {
+  "en": "Technical Ecosystem:",
+  "km": "អេកូប្រព័ន្ធបច្ចេកទេស៖",
+  "zh": "技术生态："
+ },
+ "e1t": {
+  "en": "Minibot Prototypes",
+  "km": "គំរូមីនីបូត",
+  "zh": "迷你机器人原型"
+ },
+ "e1d": {
+  "en": "PID Manipulation, Signal Control, Data-driven Mechanics, ROS2, Engineering-Tailored Phones, Self-Learning Bots, Drones, Energy Paradigm, Spatial-Temporal Prototypes, Concept-based Modeling, etc.",
+  "km": "ការគ្រប់គ្រង PID ការបញ្ជាសញ្ញា មេកានិចផ្អែកលើទិន្នន័យ ROS2 ទូរស័ព្ទកែសម្រួលសម្រាប់វិស្វកម្ម បូតរៀនដោយខ្លួនឯង ដ្រូន គំរូថាមពល គំរូលំហ-ពេលវេលា គំរូផ្អែកលើគោលគំនិត ជាដើម។",
+  "zh": "PID 控制、信号控制、数据驱动力学、ROS2、工程定制手机、自学习机器人、无人机、能源范式、时空原型、概念建模等。"
+ },
+ "e2t": {
+  "en": "Programming",
+  "km": "ការសរសេរកម្មវិធី",
+  "zh": "编程"
+ },
+ "e3t": {
+  "en": "Hardware Engineering",
+  "km": "វិស្វកម្មផ្នែករឹង",
+  "zh": "硬件工程"
+ },
+ "e3d": {
+  "en": "High-Torque Servo Control, Sensor Fusion, MPU6050-Balancing Regulator, Motor Optimization, Energy-Harvesting Magnet, etc.",
+  "km": "ការបញ្ជា Servo កម្លាំងបង្វិលខ្ពស់ ការរួមបញ្ចូលទិន្នន័យសេនស័រ (Sensor Fusion) ឧបករណ៍រក្សាលំនឹងដោយ MPU6050 ការបង្កើនប្រសិទ្ធភាពម៉ូទ័រ មេដែកប្រមូលថាមពល ជាដើម។",
+  "zh": "大扭矩舵机控制、传感器融合、MPU6050 平衡调节器、电机优化、能量收集磁体等。"
+ },
+ "e4t": {
+  "en": "Computing",
+  "km": "កុំព្យូទ័រ",
+  "zh": "计算"
+ },
+ "e4d": {
+  "en": "Complex System, Data-Driven Pipelines, Multi-Agent, Object-Occlusion Prediction, Real-time Localization, Simulations, Kalman Filter, SPARQL-built PoC, etc.",
+  "km": "ប្រព័ន្ធស្មុគស្មាញ បំពង់ទិន្នន័យ (Data Pipelines) ពហុភ្នាក់ងារ ការព្យាករវត្ថុដែលត្រូវបានបាំង ការកំណត់ទីតាំងពេលជាក់ស្តែង ការក្លែងធ្វើ Kalman Filter គំរូសាកល្បង (PoC) ផ្អែកលើ SPARQL ជាដើម។",
+  "zh": "复杂系统、数据驱动管道、多智能体、物体遮挡预测、实时定位、仿真、卡尔曼滤波、基于 SPARQL 的概念验证等。"
+ },
+ "showTitle": {
+  "en": "Minibot & Computing Showcases:",
+  "km": "ស្នាដៃមីនីបូត និងកុំព្យូទ័រ៖",
+  "zh": "迷你机器人与计算作品展示："
+ },
+ "showDesc": {
+  "en": "Simulations, Multi-Agent Reasoning, Smart Machines, Engineering-customized Bots, Motor & Control Manipulation, Complex Systems, DIY Mechanics, & More.",
+  "km": "ការក្លែងធ្វើ ការវែកញែកពហុភ្នាក់ងារ ម៉ាស៊ីនឆ្លាតវៃ បូតកែសម្រួលសម្រាប់វិស្វកម្ម ការបញ្ជាម៉ូទ័រ ប្រព័ន្ធស្មុគស្មាញ មេកានិច DIY និងច្រើនទៀត។",
+  "zh": "仿真、多智能体推理、智能机器、工程定制机器人、电机与控制、复杂系统、DIY 机械等。"
+ },
+ "v1": {
+  "en": "Blockchain-based Security Access Simulation",
+  "km": "ការក្លែងធ្វើការចូលប្រើប្រកបដោយសុវត្ថិភាពផ្អែកលើ Blockchain",
+  "zh": "基于区块链的安全访问仿真"
+ },
+ "v2": {
+  "en": "Three-Body System with Chaos",
+  "km": "ប្រព័ន្ធបីតួ និងភាពច្របូកច្របល់ (Chaos)",
+  "zh": "三体系统与混沌"
+ },
+ "v3": {
+  "en": "Multi-Agent Chatbot on Math Thinking",
+  "km": "ឆាតបូតពហុភ្នាក់ងារលើការគិតគណិតវិទ្យា",
+  "zh": "数学思维多智能体聊天机器人"
+ },
+ "v4": {
+  "en": "Object Tracking with Deep Reinforcement Learning",
+  "km": "ការតាមដានវត្ថុដោយ Deep Reinforcement Learning",
+  "zh": "基于深度强化学习的目标跟踪"
+ },
+ "v5": {
+  "en": "Lorenz Attractor Observation",
+  "km": "ការសង្កេត Lorenz Attractor",
+  "zh": "洛伦兹吸引子观测"
+ },
+ "v6": {
+  "en": "DIY Self-Learning Car",
+  "km": "រថយន្តរៀនដោយខ្លួនឯង DIY",
+  "zh": "DIY 自学习小车"
+ },
+ "v7": {
+  "en": "Random Forest on Rubik's Cube Color",
+  "km": "Random Forest សម្គាល់ពណ៌គូបរូប៊ីក",
+  "zh": "随机森林识别魔方颜色"
+ },
+ "v8": {
+  "en": "Motor Speed Estimation with Light Color",
+  "km": "ការប៉ាន់ស្មានល្បឿនម៉ូទ័រតាមពណ៌ភ្លើង",
+  "zh": "根据灯光颜色估算电机速度"
+ },
+ "mapBadge": {
+  "en": "Phnom Penh, Cambodia",
+  "km": "ភ្នំពេញ កម្ពុជា",
+  "zh": "柬埔寨金边"
+ },
+ "findUs": {
+  "en": "📍 Find Us",
+  "km": "📍 ស្វែងរកយើង",
+  "zh": "📍 找到我们"
+ },
+ "findUsDesc": {
+  "en": "Please follow the link to reach Mr. Radio Store:",
+  "km": "សូមប្រើតំណភ្ជាប់ខាងក្រោម ដើម្បីទាក់ទង Mr. Radio Store៖",
+  "zh": "请通过以下方式联系 Mr. Radio Store："
+ },
+ "contact": {
+  "en": "Contact",
+  "km": "ទំនាក់ទំនង",
+  "zh": "联系方式"
+ },
+ "address": {
+  "en": "🏠 Phnom Penh, Cambodia",
+  "km": "🏠 ភ្នំពេញ កម្ពុជា",
+  "zh": "🏠 柬埔寨金边"
+ },
+ "hours": {
+  "en": "🕒 Opening Hours (Mon.–Sun. | 09:00–19:00)",
+  "km": "🕒 ម៉ោងបើក (ច័ន្ទ–អាទិត្យ | 09:00–19:00)",
+  "zh": "🕒 营业时间（周一至周日 | 09:00–19:00）"
+ },
+ "closure": {
+  "en": "Store Closure under Notice",
+  "km": "ការបិទហាងនឹងជូនដំណឹងជាមុន",
+  "zh": "如需闭店将另行通知"
+ },
+ "footer": {
+  "en": "© 2027 Mr. Radio Store | Minibot & Computing • Inspire to Build",
+  "km": "© 2027 Mr. Radio Store | មីនីបូត និងកុំព្យូទ័រ • បំផុសគំនិតដើម្បីបង្កើត",
+  "zh": "© 2027 Mr. Radio Store | 迷你机器人与计算 • 激发创造"
+ },
+ "loginTitle": {
+  "en": "System Terminal Access",
+  "km": "ការចូលប្រើប្រព័ន្ធ",
+  "zh": "系统终端访问"
+ },
+ "loginDesc": {
+  "en": "Provide credentials to access core system demo",
+  "km": "សូមបញ្ចូលព័ត៌មានសម្គាល់ ដើម្បីចូលប្រើការបង្ហាញប្រព័ន្ធ",
+  "zh": "请输入凭据以访问核心系统演示"
+ },
+ "username": {
+  "en": "Username",
+  "km": "ឈ្មោះអ្នកប្រើ",
+  "zh": "用户名"
+ },
+ "password": {
+  "en": "Password",
+  "km": "ពាក្យសម្ងាត់",
+  "zh": "密码"
+ },
+ "loginBtn": {
+  "en": "Access Terminal",
+  "km": "ចូលប្រព័ន្ធ",
+  "zh": "进入终端"
+ },
+ "loginErr": {
+  "en": "❌ Invalid credentials. Please try again!",
+  "km": "❌ ព័ត៌មានសម្គាល់មិនត្រឹមត្រូវ។ សូមព្យាយាមម្តងទៀត!",
+  "zh": "❌ 凭据无效，请重试！"
+ },
+ "permTitle": {
+  "en": "Verification Required",
+  "km": "ត្រូវការការផ្ទៀងផ្ទាត់",
+  "zh": "需要验证"
+ },
+ "permMsg": {
+  "en": "This system requires administrator's permission.",
+  "km": "ប្រព័ន្ធនេះត្រូវការការអនុញ្ញាតពីអ្នកគ្រប់គ្រង។",
+  "zh": "此系统需要管理员许可。"
+ },
+ "permEmail": {
+  "en": "Admin Email:",
+  "km": "អ៊ីមែលអ្នកគ្រប់គ្រង៖",
+  "zh": "管理员邮箱："
+ },
+ "cancel": {
+  "en": "Cancel",
+  "km": "បោះបង់",
+  "zh": "取消"
+ },
+ "contactAdmin": {
+  "en": "✉️ Contact Admin",
+  "km": "✉️ ទាក់ទងអ្នកគ្រប់គ្រង",
+  "zh": "✉️ 联系管理员"
+ },
+ "jsAttempt": {
+  "en": "❌ Invalid credentials. Attempt {n} of 3.",
+  "km": "❌ ព័ត៌មានសម្គាល់មិនត្រឹមត្រូវ។ ការព្យាយាមលើកទី {n} ក្នុងចំណោម 3។",
+  "zh": "❌ 凭据无效。第 {n} 次尝试，共 3 次。"
+ },
+ "jsLocked": {
+  "en": "❌ Security Event: 3 failed attempts. Terminal locked.",
+  "km": "❌ ព្រឹត្តិការណ៍សុវត្ថិភាព៖ បរាជ័យ 3 ដង។ ប្រព័ន្ធត្រូវបានចាក់សោ។",
+  "zh": "❌ 安全事件：3 次尝试失败，终端已锁定。"
+ },
+ "jsOk": {
+  "en": "⚙️ System Mode Activated successfully.",
+  "km": "⚙️ បានបើកដំណើរការប្រព័ន្ធដោយជោគជ័យ។",
+  "zh": "⚙️ 系统模式已成功激活。"
+ },
+ "jsSession": {
+  "en": "⚡ Terminal Session Active",
+  "km": "⚡ វគ្គប្រព័ន្ធកំពុងដំណើរការ",
+  "zh": "⚡ 终端会话已激活"
+ }
+};
+    let LANG = 'km';
+    function t(key, vars) {
+        const e = I18N[key]; let s = e ? (e[LANG] || e.en) : key;
+        if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+        return s;
+    }
+    function setLang(lang) {
+        if (!['km', 'en', 'zh'].includes(lang)) lang = 'km';
+        LANG = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+        document.title = t('title');
+        document.querySelectorAll('.lang-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.lang === lang);
+            b.setAttribute('aria-pressed', b.dataset.lang === lang);
+        });
+        const st = document.getElementById('user-status');
+        if (st && !st.classList.contains('hidden')) st.textContent = t('jsSession');
+        try { localStorage.setItem('mrs_lang', lang); } catch (e) {}
+    }
+    (function () {
+        let lang = 'km';                                   // Khmer is the default
+        try { lang = localStorage.getItem('mrs_lang') || lang; } catch (e) {}
+        const q = new URLSearchParams(location.search).get('lang');
+        if (q) lang = q;                                   // ?lang=en / ?lang=zh / ?lang=km also works
+        setLang(lang);
+    })();
+
     let loginAttempts = 0;
     let pendingDemo = null;            // demo card pressed before login; opens after a successful login
 
@@ -442,7 +793,8 @@
             if (isAdmin()) return;                       // admin: open the demo normally
             event.preventDefault();
             pendingDemo = card.href;
-            const demo = card.querySelector('h3').textContent.trim();
+            const h3 = card.querySelector('h3');
+            const demo = (I18N[h3.dataset.i18n] || {}).en || h3.textContent.trim();
             document.getElementById('perm-mail').href = 'mailto:mr.radio.pi314@gmail.com'
                 + '?subject=' + encodeURIComponent('Demo access request: ' + demo)
                 + '&body=' + encodeURIComponent('Hello Mr. Radio Store,\n\nI would like permission to try the "' + demo + '" demo.\n\nName:\nOrganization:\nPurpose:\n\nThank you.');
@@ -468,21 +820,21 @@
         if (userInp === 'labuser' && passInp === 'labuser') {
             errMsg.classList.add('hidden');
             modal.classList.add('hidden');
-            userStatus.textContent = `⚡ Terminal Session Active: ${userInp}`;
+            userStatus.textContent = t('jsSession') + ': ' + userInp;
             userStatus.classList.remove('hidden');
             setAdmin();
             if (pendingDemo) { window.open(pendingDemo, '_blank', 'noopener'); pendingDemo = null; }   // open before alert so the browser allows the new tab
-            alert('⚙️ System Mode Activated successfully.');
+            alert(t('jsOk'));
         } else {
             loginAttempts++;
 
             if (loginAttempts >= 3) {
-                alert('❌ Security Event: 3 failed attempts. Terminal locked.');
+                alert(t('jsLocked'));
                 modal.classList.add('hidden');
                 loginAttempts = 0;
 
             } else {
-                errMsg.textContent = `❌ Invalid credentials. Attempt ${loginAttempts} of 3.`;
+                errMsg.textContent = t('jsAttempt', { n: loginAttempts });
                 errMsg.classList.remove('hidden');
                 document.getElementById('password').value = '';
             }
@@ -491,7 +843,7 @@
 
     if (isAdmin()) {
         const st = document.getElementById('user-status');
-        st.textContent = '⚡ Terminal Session Active';
+        st.textContent = t('jsSession');
         st.classList.remove('hidden');
     }
 
