@@ -102,9 +102,13 @@
         html[lang="km"] .leading-snug { line-height: 1.6; }
         html[lang="km"] .text-justify, html[lang="zh"] .text-justify { text-align: left; }
 
-        .lang-btn { padding: 2px 10px; border-radius: 9999px; font-size: 13px; color: #cbd5e1; border: 1px solid transparent; transition: all .2s; }
-        .lang-btn:hover { color: #2dd4bf; }
-        .lang-btn.active { color: #0f172a; background: #2dd4bf; font-weight: 700; }
+        /* Language buttons are flags: Cambodia (Khmer), USA (English), China (Chinese) */
+        .lang-btn { display: inline-flex; width: 32px; height: 22px; padding: 0; border-radius: 4px; overflow: hidden;
+                    opacity: .5; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .2s, outline-color .2s, transform .2s; }
+        .lang-btn svg { width: 100%; height: 100%; display: block; }
+        .lang-btn:hover { opacity: .85; transform: translateY(-1px); }
+        .lang-btn.active { opacity: 1; outline-color: #2dd4bf; }
+        .lang-btn:focus-visible { outline-color: #5eead4; }
     </style>
 </head>
 <body class="antialiased" id="main-body">
@@ -215,11 +219,10 @@
                         <span data-i18n="adminLogin">🔒 Admin Login</span>
                     </button>
 
-                    <div class="flex items-center gap-1.5 pt-2 border-t border-slate-800/80" role="group" aria-label="Language">
-                        <span class="text-sm mr-1">🌐</span>
-                        <button type="button" class="lang-btn" data-lang="km" onclick="setLang('km')">ខ្មែរ</button>
-                        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-                        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+                    <div class="flex items-center gap-3 pt-3 border-t border-slate-800/80" role="group" aria-label="Language">
+                        <button type="button" class="lang-btn" data-lang="km" onclick="setLang('km')" title="ខ្មែរ" aria-label="ខ្មែរ (Khmer)"></button>
+                        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"></button>
+                        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')" title="中文" aria-label="中文 (Chinese)"></button>
                     </div>
                 </div>
             </nav>
@@ -748,6 +751,8 @@
   "zh": "⚡ 终端会话已激活"
  }
 };
+    // Flag shown next to the language buttons: Cambodia (Khmer), USA (English), China (Chinese)
+    const FLAGS = {"km": "<svg viewBox=\"0 0 30 20\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"30\" height=\"20\" fill=\"#032EA1\"/><rect y=\"5\" width=\"30\" height=\"10\" fill=\"#E00025\"/><g fill=\"#fff\"><rect x=\"7\" y=\"13\" width=\"16\" height=\"1.2\"/><rect x=\"8\" y=\"11.2\" width=\"14\" height=\"1.8\"/><polygon points=\"9,11.2 10,8.6 11,11.2\"/><polygon points=\"19,11.2 20,8.6 21,11.2\"/><polygon points=\"11.8,11.2 13,7.6 14.2,11.2\"/><polygon points=\"15.8,11.2 17,7.6 18.2,11.2\"/><polygon points=\"13.6,11.2 15,6 16.4,11.2\"/></g></svg>", "en": "<svg viewBox=\"0 0 30 20\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"30\" height=\"20\" fill=\"#B22234\"/><rect y=\"1.538\" width=\"30\" height=\"1.538\" fill=\"#fff\"/><rect y=\"4.615\" width=\"30\" height=\"1.538\" fill=\"#fff\"/><rect y=\"7.692\" width=\"30\" height=\"1.538\" fill=\"#fff\"/><rect y=\"10.769\" width=\"30\" height=\"1.538\" fill=\"#fff\"/><rect y=\"13.846\" width=\"30\" height=\"1.538\" fill=\"#fff\"/><rect y=\"16.923\" width=\"30\" height=\"1.538\" fill=\"#fff\"/><rect width=\"12\" height=\"10.769\" fill=\"#3C3B6E\"/><polygon points=\"1.40,0.65 1.57,1.17 2.11,1.17 1.67,1.49 1.84,2.01 1.40,1.69 0.96,2.01 1.13,1.49 0.69,1.17 1.23,1.17\" fill=\"#fff\"/><polygon points=\"3.70,0.65 3.87,1.17 4.41,1.17 3.97,1.49 4.14,2.01 3.70,1.69 3.26,2.01 3.43,1.49 2.99,1.17 3.53,1.17\" fill=\"#fff\"/><polygon points=\"6.00,0.65 6.17,1.17 6.71,1.17 6.27,1.49 6.44,2.01 6.00,1.69 5.56,2.01 5.73,1.49 5.29,1.17 5.83,1.17\" fill=\"#fff\"/><polygon points=\"8.30,0.65 8.47,1.17 9.01,1.17 8.57,1.49 8.74,2.01 8.30,1.69 7.86,2.01 8.03,1.49 7.59,1.17 8.13,1.17\" fill=\"#fff\"/><polygon points=\"10.60,0.65 10.77,1.17 11.31,1.17 10.87,1.49 11.04,2.01 10.60,1.69 10.16,2.01 10.33,1.49 9.89,1.17 10.43,1.17\" fill=\"#fff\"/><polygon points=\"2.55,3.05 2.72,3.57 3.26,3.57 2.82,3.89 2.99,4.41 2.55,4.09 2.11,4.41 2.28,3.89 1.84,3.57 2.38,3.57\" fill=\"#fff\"/><polygon points=\"4.85,3.05 5.02,3.57 5.56,3.57 5.12,3.89 5.29,4.41 4.85,4.09 4.41,4.41 4.58,3.89 4.14,3.57 4.68,3.57\" fill=\"#fff\"/><polygon points=\"7.15,3.05 7.32,3.57 7.86,3.57 7.42,3.89 7.59,4.41 7.15,4.09 6.71,4.41 6.88,3.89 6.44,3.57 6.98,3.57\" fill=\"#fff\"/><polygon points=\"9.45,3.05 9.62,3.57 10.16,3.57 9.72,3.89 9.89,4.41 9.45,4.09 9.01,4.41 9.18,3.89 8.74,3.57 9.28,3.57\" fill=\"#fff\"/><polygon points=\"1.40,5.45 1.57,5.97 2.11,5.97 1.67,6.29 1.84,6.81 1.40,6.49 0.96,6.81 1.13,6.29 0.69,5.97 1.23,5.97\" fill=\"#fff\"/><polygon points=\"3.70,5.45 3.87,5.97 4.41,5.97 3.97,6.29 4.14,6.81 3.70,6.49 3.26,6.81 3.43,6.29 2.99,5.97 3.53,5.97\" fill=\"#fff\"/><polygon points=\"6.00,5.45 6.17,5.97 6.71,5.97 6.27,6.29 6.44,6.81 6.00,6.49 5.56,6.81 5.73,6.29 5.29,5.97 5.83,5.97\" fill=\"#fff\"/><polygon points=\"8.30,5.45 8.47,5.97 9.01,5.97 8.57,6.29 8.74,6.81 8.30,6.49 7.86,6.81 8.03,6.29 7.59,5.97 8.13,5.97\" fill=\"#fff\"/><polygon points=\"10.60,5.45 10.77,5.97 11.31,5.97 10.87,6.29 11.04,6.81 10.60,6.49 10.16,6.81 10.33,6.29 9.89,5.97 10.43,5.97\" fill=\"#fff\"/><polygon points=\"2.55,7.85 2.72,8.37 3.26,8.37 2.82,8.69 2.99,9.21 2.55,8.89 2.11,9.21 2.28,8.69 1.84,8.37 2.38,8.37\" fill=\"#fff\"/><polygon points=\"4.85,7.85 5.02,8.37 5.56,8.37 5.12,8.69 5.29,9.21 4.85,8.89 4.41,9.21 4.58,8.69 4.14,8.37 4.68,8.37\" fill=\"#fff\"/><polygon points=\"7.15,7.85 7.32,8.37 7.86,8.37 7.42,8.69 7.59,9.21 7.15,8.89 6.71,9.21 6.88,8.69 6.44,8.37 6.98,8.37\" fill=\"#fff\"/><polygon points=\"9.45,7.85 9.62,8.37 10.16,8.37 9.72,8.69 9.89,9.21 9.45,8.89 9.01,9.21 9.18,8.69 8.74,8.37 9.28,8.37\" fill=\"#fff\"/></svg>", "zh": "<svg viewBox=\"0 0 30 20\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"30\" height=\"20\" fill=\"#EE1C25\"/><polygon points=\"5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07\" fill=\"#FFFF00\"/><polygon points=\"9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35\" fill=\"#FFFF00\"/><polygon points=\"11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27\" fill=\"#FFFF00\"/><polygon points=\"11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13\" fill=\"#FFFF00\"/><polygon points=\"9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98\" fill=\"#FFFF00\"/></svg>"};
     let LANG = 'km';
     function t(key, vars) {
         const e = I18N[key]; let s = e ? (e[LANG] || e.en) : key;
@@ -761,6 +766,7 @@
         document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
         document.title = t('title');
         document.querySelectorAll('.lang-btn').forEach(b => {
+            if (!b.firstChild) b.innerHTML = FLAGS[b.dataset.lang];   // draw the flag once
             b.classList.toggle('active', b.dataset.lang === lang);
             b.setAttribute('aria-pressed', b.dataset.lang === lang);
         });
