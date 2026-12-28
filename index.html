@@ -52,6 +52,10 @@
             font-weight: 700;
         }
 
+        /* Same gap above System Demo, Technical Ecosystem and Showcases.
+           20px + the blank space above the heading letters = the 32px gap under the header line */
+        .section-gap { padding-top: 20px; }
+
         /* Map Section */
         .map-wrapper {
             border-radius: 18px;
@@ -65,6 +69,10 @@
             width: 200%;
             height: 320px;
             filter: grayscale(20%) contrast(1.05);
+        }
+
+        @media (min-width: 1024px) {   /* map is as tall as the contact column beside it */
+            .map-wrapper iframe { height: 100%; min-height: 320px; }
         }
 
         .map-overlay-badge {
@@ -176,11 +184,10 @@
         </div>
     </div>
 
-    <header class="max-w-7xl mx-auto px-6 pt-[30px] lg:pt-0 lg:-mt-[8px] relative">
-        <div id="user-status" class="absolute top-4 right-6 text-sm font-semibold text-teal-400 bg-slate-900/80 px-4 py-1.5 rounded-full border border-teal-500/35 hidden"></div>
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+    <header class="max-w-7xl mx-auto px-6 pt-[30px]">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
 
-            <div class="flex items-center gap-5 relative lg:-top-[25px]">
+            <div class="flex items-center gap-5">
                 <img src="./image/radio_logo.jpg" alt="Mr. Radio Logo" class="w-20 h-20 rounded-full object-cover border border-slate-700 shrink-0">
                 <div>
                     <h1 class="text-4xl font-bold tracking-tight text-white">Mr. Radio Store</h1>
@@ -188,52 +195,32 @@
                 </div>
             </div>
 
-            <nav class="relative lg:top-[38px] bg-slate-900/40 p-5 rounded-xl border border-slate-800/60 backdrop-blur-sm w-full lg:w-auto min-w-[280px]">
-                <span class="text-base uppercase tracking-widest text-slate-200 font-black block mb-3" data-i18n="mainConn">
-                    Main Connections
-                </span>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-                    <a href="https://github.com/mr-radio-store" target="_blank" rel="noopener"
-                       class="text-sm text-slate-300 hover:text-teal-400 transition-colors flex items-center gap-2.5 group">
-                        <span>🐙 GitHub</span>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/mr-radio-281b41410/" target="_blank" rel="noopener"
-                       class="text-sm text-slate-300 hover:text-teal-400 transition-colors flex items-center gap-2.5 group">
-                        <span>💼 LinkedIn</span>
-                    </a>
-
-                    <a href="https://web.facebook.com/profile.php?id=61558584772563" target="_blank" rel="noopener"
-                       class="text-sm text-slate-300 hover:text-teal-400 transition-colors flex items-center gap-2.5 group">
-                        <span>🔷 Facebook</span>
-                    </a>
-
-                    <a href="https://www.tiktok.com/@mr.radio2026" target="_blank" rel="noopener"
-                       class="text-sm text-slate-300 hover:text-teal-400 transition-colors flex items-center gap-2.5 group">
-                        <span>📱 TikTok</span>
-                    </a>
-
-                    <button onclick="toggleLoginModal()"
-                            class="text-sm text-teal-400 hover:text-teal-300 font-semibold transition-colors flex items-center gap-2.5 group pt-2 border-t border-slate-800/80 text-left">
-                        <span data-i18n="adminLogin">🔒 Admin Login</span>
-                    </button>
-
-                    <div class="flex items-center gap-3 pt-3 border-t border-slate-800/80" role="group" aria-label="Language">
+            <div class="flex flex-col items-end gap-2 w-full lg:w-[280px] shrink-0">
+            <nav class="bg-slate-900/40 px-5 py-3 rounded-xl border border-slate-800/60 backdrop-blur-sm w-full">
+                <!-- Top row: language flags (left) + login (right) -->
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 shrink-0" role="group" aria-label="Language">
                         <button type="button" class="lang-btn" data-lang="km" onclick="setLang('km')" title="ខ្មែរ" aria-label="ខ្មែរ (Khmer)"></button>
                         <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')" title="English" aria-label="English"></button>
                         <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')" title="中文" aria-label="中文 (Chinese)"></button>
                     </div>
+                    <button type="button" onclick="toggleLoginModal()"
+                            class="text-sm text-teal-400 hover:text-teal-300 font-semibold transition-colors text-right whitespace-nowrap">
+                        <span data-i18n="adminLogin">🔒 Login Admin</span>
+                    </button>
                 </div>
+
             </nav>
+            <div id="user-status" class="text-sm font-semibold text-teal-400 bg-slate-900/80 px-4 py-1.5 rounded-full border border-teal-500/35 hidden"></div>
+            </div>
         </div>
-        <p class="text-[#94A3B8] mt-8 lg:-mt-[63px] max-w-3xl lg:max-w-[calc(100%-330px)] xl:max-w-[900px] leading-relaxed text-base text-justify" data-i18n="intro">
+        <p class="text-[#94A3B8] mt-6 leading-relaxed text-base text-justify" data-i18n="intro">
             Mr. Radio Store's core service is to design and develop minibot & computing systems including embedded firmwares, camera-autonomous monitor,
             control systems, simulations, object-occlusion prediction, empirical replica, agent-enabled bots, complex systems, blockchain-based prototypes,
             data-analytic support, and beyond. We also welcome practical & theoretical learners, institutes, corporations, etc.
         </p>
         <!-- divider: same width as the content below (aligned with the cards) -->
-        <div id="hdr-line" class="mt-[40px] border-b border-slate-800/60"></div>
+        <div id="hdr-line" class="mt-6 border-b border-slate-800/60"></div>
     </header>
 
     <section class="max-w-7xl mx-auto px-6 mt-8">
@@ -261,7 +248,7 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6 pt-[20px] pb-[40px]">
+    <section class="max-w-7xl mx-auto px-6 section-gap">
         <h2 class="section-title" data-i18n="demoTitle">System Demo:</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-[20px]">
             <!-- Demo card: opens the live system in a new tab -->
@@ -285,7 +272,7 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6">
+    <section class="max-w-7xl mx-auto px-6 section-gap">
         <h2 class="section-title mb-[10px]" data-i18n="ecoTitle">Technical Ecosystem:</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="glass p-5 rounded-xl">
@@ -307,7 +294,7 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6 pt-[48px] pb-16">
+    <section class="max-w-7xl mx-auto px-6 section-gap pb-16">
         <h2 class="section-title" data-i18n="showTitle">Minibot &amp; Computing Showcases:</h2>
         <p class="text-slate-400 mt-2 mb-8" data-i18n="showDesc">
             Simulations, Multi-Agent Reasoning, Smart Machines, Engineering-customized Bots, Motor & Control Manipulation, Complex Systems, DIY Mechanics, & More.
@@ -391,7 +378,7 @@
     <!-- ── LOCATION SECTION ── -->
     <section class="max-w-7xl mx-auto px-6 py-16 border-t border-slate-800/60">
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start lg:items-stretch">
 
         <!-- Map -->
         <div class="lg:col-span-2 map-wrapper shadow-2xl">
@@ -434,6 +421,32 @@
                     <div class="text-teal-400 text-sm flex items-center gap-2" data-i18n="hours">🕒 Opening Hours (Mon.–Sun. | 09:00–19:00)</div>
                     <div class="text-gray-400 text-sm italic leading-tight -mt-1" data-i18n="closure">Store Closure under Notice</div>
                 </div>
+
+                <!-- Social links -->
+                <div class="mt-5 pt-5 border-t border-slate-800/80">
+                    <div class="text-base uppercase tracking-widest text-slate-200 font-black mb-3" data-i18n="mainConn">Social Media Links</div>
+                    <div class="grid grid-cols-2 gap-2">
+                    <a href="https://github.com/mr-radio-store" target="_blank" rel="noopener"
+                       class="text-sm text-teal-400 hover:text-teal-300 transition-colors flex items-center">
+                        <span>🐙 GitHub</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/mr-radio-281b41410/" target="_blank" rel="noopener"
+                       class="text-sm text-teal-400 hover:text-teal-300 transition-colors flex items-center">
+                        <span>💼 LinkedIn</span>
+                    </a>
+
+                    <a href="https://web.facebook.com/profile.php?id=61558584772563" target="_blank" rel="noopener"
+                       class="text-sm text-teal-400 hover:text-teal-300 transition-colors flex items-center">
+                        <span>🔷 Facebook</span>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@mr.radio2026" target="_blank" rel="noopener"
+                       class="text-sm text-teal-400 hover:text-teal-300 transition-colors flex items-center">
+                        <span>📱 TikTok</span>
+                    </a>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -461,13 +474,13 @@
   "zh": "迷你机器人原型与工业计算"
  },
  "mainConn": {
-  "en": "Main Connections",
-  "km": "ទំនាក់ទំនងសំខាន់ៗ",
-  "zh": "主要联系方式"
+  "en": "Social Media Links",
+  "km": "តំណភ្ជាប់បណ្តាញសង្គម",
+  "zh": "社交媒体链接"
  },
  "adminLogin": {
-  "en": "🔒 Admin Login",
-  "km": "🔒 ចូលជាអ្នកគ្រប់គ្រង",
+  "en": "🔒 Login Admin",
+  "km": "🔒 ចូលជា Admin",
   "zh": "🔒 管理员登录"
  },
  "intro": {
@@ -773,26 +786,7 @@
         const st = document.getElementById('user-status');
         if (st && !st.classList.contains('hidden')) st.textContent = t('jsSession');
         try { localStorage.setItem('mrs_lang', lang); } catch (e) {}
-        if (window.alignHeaderLine) alignHeaderLine();
     }
-    // Keep the header line the same distance below the Main Connections box in every language
-    const LINE_GAP = 18;   // px between the bottom of the Main Connections box and the line
-    function alignHeaderLine() {
-        const line = document.getElementById('hdr-line');
-        const nav = document.querySelector('header nav');
-        const intro = document.querySelector('[data-i18n="intro"]');
-        if (!line || !nav || !intro) return;
-        if (window.innerWidth < 1024) { line.style.marginTop = ''; return; }   // phones/tablets: normal layout
-        line.style.marginTop = '0px';
-        const lineTop = line.getBoundingClientRect().top;
-        const target = Math.max(nav.getBoundingClientRect().bottom + LINE_GAP,
-                                intro.getBoundingClientRect().bottom + 16);    // never cut into the text
-        line.style.marginTop = Math.max(0, Math.round(target - lineTop)) + 'px';
-    }
-    window.addEventListener('resize', alignHeaderLine);
-    window.addEventListener('load', alignHeaderLine);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignHeaderLine);
-
     (function () {
         let lang = 'km';                                   // Khmer is the default
         try { lang = localStorage.getItem('mrs_lang') || lang; } catch (e) {}
