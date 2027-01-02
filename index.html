@@ -801,11 +801,10 @@
         });
         const st = document.getElementById('user-status');
         if (st && !st.classList.contains('hidden')) st.textContent = t('jsSession');
-        if (save) { try { localStorage.setItem('mrs_lang_choice', lang); } catch (e) {} }   // remember only a visitor's own choice
     }
     (function () {
-        let lang = 'en';                                   // English is the default
-        try { lang = localStorage.getItem('mrs_lang_choice') || lang; } catch (e) {}
+        let lang = 'en';                                   // every visit opens in English (flags switch for this visit only)
+        try { localStorage.removeItem('mrs_lang_choice'); } catch (e) {}   // forget choices saved by older versions
         const q = new URLSearchParams(location.search).get('lang');
         if (q) lang = q;                                   // ?lang=en / ?lang=zh / ?lang=km also works
         setLang(lang);
